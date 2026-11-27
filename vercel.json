@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/(entrar|cadastro|recuperar|senha|completar|perfil|clube|check-in|beneficios|posto|novidades|explorar|termos|privacidade)", "destination": "/index.html" },
+    { "source": "/guia/:slug", "destination": "/index.html" }
+  ]
+}

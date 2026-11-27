@@ -1,17 +1,8 @@
-export default function App() {
-  return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
-      <div className="max-w-xl text-center space-y-6">
-        <span className="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1 text-sm text-emerald-400">
-          Projeto no ar
-        </span>
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Petrobras</h1>
-        <p className="text-lg text-zinc-400">
-          Seu projeto está pronto. Volte ao painel do GeckoAI e descreva a
-          primeira mudança — cada prompt vira um commit, e o site se atualiza
-          sozinho.
-        </p>
-      </div>
-    </main>
-  );
-}
+import {BrowserRouter,Routes,Route,Navigate,useLocation} from 'react-router-dom';
+import {useClub} from './useClub';
+import {Shell,Splash} from './components/AppShell';
+import Home from './pages/Home';
+import {AccountForm,AccountGate,Profile} from './pages/Account';
+import {StorePage,News,Explore,Guide,ClubPage,Unavailable,Legal} from './pages/PublicPages';
+function Experience(){const club=useClub();const {pathname}=useLocation();return <Shell club={club}><Splash store={club.store}/>{club.recover&&pathname!=='/senha'?<Navigate to="/senha" replace/>:<Routes><Route index element={<Home club={club}/>}/>{['entrar','cadastro','recuperar','senha','completar'].map(m=><Route key={m} path={m} element={<AccountForm key={m} mode={m} club={club}/>}/>) }<Route path="perfil" element={<AccountGate club={club}><Profile club={club}/></AccountGate>}/><Route path="clube" element={club.session?<AccountGate club={club}><ClubPage club={club}/></AccountGate>:<ClubPage club={club}/>}/><Route path="check-in" element={<Unavailable/>}/><Route path="beneficios" element={<Unavailable benefits/>}/><Route path="posto" element={<StorePage club={club}/>}/><Route path="novidades" element={<News club={club}/>}/><Route path="explorar" element={<Explore/>}/><Route path="guia/:slug" element={<Guide/>}/><Route path="termos" element={<Legal store={club.store}/>}/><Route path="privacidade" element={<Legal privacy store={club.store}/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes>}</Shell>}
+export default function App(){return <BrowserRouter><Experience/></BrowserRouter>}
