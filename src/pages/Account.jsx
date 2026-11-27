@@ -3,14 +3,14 @@ import {Link,Navigate,useNavigate} from 'react-router-dom';
 import {db,friendly} from '../useClub';
 import {Icon} from '../components/Icons';
 const headings={entrar:'Entrar no meu clube',cadastro:'Criar minha conta',recuperar:'Recuperar acesso',senha:'Definir nova senha',completar:'Concluir cadastro'};
-export function AccountForm({mode,club}){const nav=useNavigate();const [busy,setBusy]=useState(false),[note,setNote]=useState(''),[success,setSuccess]=useState(false);const join=mode==='cadastro'||mode==='completar',email=['cadastro','entrar','recuperar'].includes(mode),pass=['cadastro','entrar','senha'].includes(mode);
+export function AccountForm({mode,club}){const nav=useNavigate();const afterLogin=mode==='entrar'&&new URLSearchParams(location.search).get('dest')==='caixa'?'/caixa':'/clube';const [busy,setBusy]=useState(false),[note,setNote]=useState(''),[success,setSuccess]=useState(false);const join=mode==='cadastro'||mode==='completar',email=['cadastro','entrar','recuperar'].includes(mode),pass=['cadastro','entrar','senha'].includes(mode);
  if(!club.authReady)return <p className="panel">Verificando sua sessão…</p>;
- if(club.session&&['entrar','cadastro'].includes(mode))return <Navigate replace to="/clube"/>;
+ if(club.session&&['entrar','cadastro'].includes(mode))return <Navigate replace to={afterLogin}/>;
  if(!club.session&&mode==='completar')return <Navigate replace to="/entrar"/>;
  if(mode==='senha'&&!club.session)return <div className="panel"><h1>Solicite um link de recuperação</h1><p>Abra o link recebido por e-mail para escolher uma nova senha.</p><Link className="btn green" to="/recuperar">Recuperar acesso</Link></div>;
  async function submit(e){e.preventDefault();if(busy)return;setBusy(true);setNote('');setSuccess(false);const v=Object.fromEntries(new FormData(e.currentTarget));const phone=(v.phone||'').replace(/\D/g,'');try{
  if(join&&(!club.store.id||!/^\d{10,15}$/.test(phone)||v.name.trim().length<3))throw new Error(!club.store.id?'store':'fields');
- let q;if(mode==='entrar'){q=await db.auth.signInWithPassword({email:v.email.trim(),password:v.password});if(q.error)throw q.error;nav('/clube',{replace:true})}
+ let q;if(mode==='entrar'){q=await db.auth.signInWithPassword({email:v.email.trim(),password:v.password});if(q.error)throw q.error;nav(afterLogin,{replace:true})}
  if(mode==='cadastro'){q=await db.auth.signUp({email:v.email.trim(),password:v.password,options:{emailRedirectTo:location.origin+'/',data:{full_name:v.name.trim(),phone,club_slug:'posto-experience',terms:'2026-01',marketing:v.marketing==='on'}}});if(q.error)throw q.error;if(q.data.session)nav('/clube',{replace:true});else{setSuccess(true);setNote('Confira seu e-mail para confirmar o cadastro. Se já tiver uma conta, use a opção de entrar ou recuperar o acesso.')}}
  if(mode==='completar'){q=await db.rpc('join_club',{p_store:club.store.id,p_name:v.name.trim(),p_phone:phone,p_terms:v.terms==='on',p_marketing:v.marketing==='on'});if(q.error)throw q.error;window.location.replace('/perfil')}
  if(mode==='recuperar'){q=await db.auth.resetPasswordForEmail(v.email.trim(),{redirectTo:location.origin+'/senha'});if(q.error)throw q.error;setSuccess(true);setNote('Se houver uma conta com este e-mail, você receberá um link para criar uma nova senha.')}
