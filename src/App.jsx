@@ -6,6 +6,7 @@ import {AccountForm,AccountGate,Profile} from './pages/Account';
 import {StorePage,News,Explore,Guide,ClubPage,Legal} from './pages/PublicPages';
 import {Benefits,CheckIn,Wallet} from './pages/Loyalty';
 import Cashier from './pages/Cashier';
+import Management from './pages/Management';
 import './operation.css';
 function Experience(){
  const club=useClub();const {pathname}=useLocation();const account=club.session?.user.id||'visitante';
@@ -18,6 +19,7 @@ function Experience(){
  <Route path="check-in" element={forMember(<CheckIn key={account} club={club}/>)}/>
  <Route path="beneficios" element={forMember(<Benefits key={account} club={club}/>)}/>
  <Route path="caixa" element={<Cashier key={account} club={club}/>}/>
+ <Route path="gestao" element={<Management key={'g'+account} club={club}/>}/><Route path="acompanhamento" element={<Management key={'a'+account} club={club} review/>}/>
  <Route path="posto" element={<StorePage club={club}/>}/><Route path="novidades" element={<News club={club}/>}/><Route path="explorar" element={<Explore/>}/><Route path="guia/:slug" element={<Guide/>}/><Route path="termos" element={<Legal store={club.store}/>}/><Route path="privacidade" element={<Legal privacy store={club.store}/>}/><Route path="*" element={<Navigate to="/" replace/>}/>
  </Routes>}</Shell>
 }

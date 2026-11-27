@@ -14,7 +14,7 @@ export function useClub(){
  const [resolved,setResolved]=useState(null);
  const identity=uid&&store.id?uid+':'+store.id:null;
  useEffect(()=>{let live=true;setAccountError('');if(!identity){setResolved(null);setMember(null);setPersonal(null);setDeletion(null);setConsents([]);setLoading(false);return}setLoading(true);
- async function load(){try{const q=await db.from('customers').select('marketing,joined_at').eq('store_id',store.id).eq('user_id',uid).maybeSingle();if(q.error)throw q.error;
+ async function load(){try{const q=await db.from('customers').select('marketing,joined_at,birthday_mmdd').eq('store_id',store.id).eq('user_id',uid).maybeSingle();if(q.error)throw q.error;
  let m=q.data;const meta=session.user.user_metadata||{};
  if(!m&&meta.club_slug==='posto-experience'&&meta.terms==='2026-01'){const j=await db.rpc('join_club',{p_store:store.id,p_name:meta.full_name,p_phone:meta.phone,p_terms:true,p_marketing:meta.marketing===true});if(j.error)throw j.error;const c=await db.from('customers').select('marketing,joined_at').eq('user_id',uid).eq('store_id',store.id).single();if(c.error)throw c.error;m=c.data}
  const [p,h,r]=await Promise.all([db.from('profiles').select('full_name,phone').eq('id',uid).maybeSingle(),db.from('consent_records').select('id,purpose,accepted,recorded_at').eq('store_id',store.id).eq('user_id',uid).order('recorded_at',{ascending:false}),db.from('privacy_requests').select('status,requested_at').eq('store_id',store.id).eq('user_id',uid).eq('status','pendente').maybeSingle()]);if(p.error||h.error||r.error)throw p.error||h.error||r.error;
