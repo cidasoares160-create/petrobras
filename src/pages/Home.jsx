@@ -19,7 +19,7 @@ function StationFeature({club}){
  const heroImage=n===0?safeUrl(club.store.hero_url)||s.image:s.image;
  return <section className="station-feature" aria-label="Destaques do posto" aria-roledescription="carrossel">
   <div className="station-photo"><img key={heroImage} src={heroImage} alt="" fetchPriority="high" onError={e=>{if(e.currentTarget.getAttribute('src')!==s.image)e.currentTarget.src=s.image}}/></div>
-  <div className="station-copy" aria-live="polite"><span className="station-sign"><i aria-hidden="true"/>{club.store.name}</span>
+  <div className="station-copy" aria-live="polite"><span className="station-sign"><i aria-hidden="true"/>Petrobras Energy Hub 57</span>
    <h1>{s.title}</h1><p>{s.copy}</p><div className="station-actions">
     <Link className="btn yellow" to={n===0?(club.session?'/clube':'/cadastro'):s.captionPath}>{s.cta||(club.session?'Abrir minha carteira':'Participar do clube')}<Icon name="arrow" size={17}/></Link>
     {n===0&&<Link className="station-secondary" to={club.session?'/check-in':'/entrar'}>{club.session?'Fazer check-in':'Já tenho conta'}</Link>}
