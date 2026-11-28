@@ -1,6 +1,6 @@
 import {BrowserRouter,Routes,Route,Navigate,useLocation} from 'react-router-dom';
 import {useClub} from './useClub';
-import {Shell,Splash} from './components/AppShell';
+import {Shell,EnergyLogo} from './components/AppShell';
 import Home from './pages/Home';
 import {AccountForm,AccountGate,Profile} from './pages/Account';
 import {StorePage,News,Explore,Guide,ClubPage,Legal} from './pages/PublicPages';
@@ -11,7 +11,7 @@ import './operation.css';
 function Experience(){
  const club=useClub();const {pathname}=useLocation();const account=club.session?.user.id||'visitante';
  const forMember=element=>club.session?<AccountGate club={club}>{element}</AccountGate>:element;
- return <Shell club={club}><Splash store={club.store}/>{club.recover&&pathname!=='/senha'?<Navigate to="/senha" replace/>:<Routes>
+ return <Shell club={club}>{!club.recover&&<EnergyLogo/>}{club.recover&&pathname!=='/senha'?<Navigate to="/senha" replace/>:<Routes>
  <Route index element={<Home club={club}/>}/>
  {['entrar','cadastro','recuperar','senha','completar'].map(m=><Route key={m} path={m} element={<AccountForm key={m} mode={m} club={club}/>}/>)}
  <Route path="perfil" element={<AccountGate club={club}><Profile club={club}/></AccountGate>}/>
