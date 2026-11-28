@@ -8,7 +8,9 @@ export function useClub(){
  const [member,setMember]=useState(null),[personal,setPersonal]=useState(null),[consents,setConsents]=useState([]),[deletion,setDeletion]=useState(null),[loading,setLoading]=useState(false),[accountError,setAccountError]=useState(''),[epoch,tick]=useState(0);
  const reload=useCallback(()=>tick(n=>n+1),[]);
  useEffect(()=>{let live=true;async function load(){setStoreError('');try{const {data,error}=await db.from('stores').select('id,name,store_settings(*)').eq('slug','posto-experience').single();if(error)throw error;
- const q=await db.from('store_news').select('id,title,description,image_url,link_url,ends_at').eq('store_id',data.id).order('starts_at',{ascending:false});if(live){setStore({id:data.id,name:data.name,...(Array.isArray(data.store_settings)?data.store_settings[0]:data.store_settings)});setNews(q.data||[]);if(q.error)setStoreError('As novidades não carregaram.')}}catch{if(live)setStoreError('Não foi possível carregar os dados do posto.')}}load();return()=>{live=false}},[storeTry]);
+ if(!live)return;
+ setStore({id:data.id,name:data.name,...(Array.isArray(data.store_settings)?data.store_settings[0]:data.store_settings)});
+ const q=await db.from('store_news').select('id,title,description,image_url,link_url,ends_at').eq('store_id',data.id).order('starts_at',{ascending:false});if(live){setNews(q.data||[]);if(q.error)setStoreError('As novidades não carregaram.')}}catch{if(live)setStoreError('Não foi possível carregar os dados do posto.')}}load();return()=>{live=false}},[storeTry]);
  useEffect(()=>{const {data}=db.auth.onAuthStateChange((event,s)=>{setSession(s);ready(true);if(event==='PASSWORD_RECOVERY')setRecover(true);if(!s)setRecover(false)});return()=>data.subscription.unsubscribe()},[]);
  const uid=session?.user.id;
  const [resolved,setResolved]=useState(null);

@@ -14,6 +14,36 @@ function shouldShow(){
  if(location.pathname!=='/'||location.hash.includes('access_token')||matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
  try{return !sessionStorage.getItem(welcomeSeenKey)}catch{return true}
 }
-export function Splash({store}){const [open,setOpen]=useState(shouldShow),[variant]=useState(()=>{try{return (Number(localStorage.getItem('px-welcome-style'))||0)%3}catch{return 0}});const dismiss=()=>setOpen(false);const el=useRef(null);
- useEffect(()=>{if(!open)return;try{sessionStorage.setItem(welcomeSeenKey,'1');localStorage.setItem('px-welcome-style',String((variant+1)%3))}catch{}el.current?.showModal();const timer=setTimeout(dismiss,welcomeDuration);const mq=matchMedia('(prefers-reduced-motion: reduce)');const motion=()=>{if(mq.matches)dismiss()};mq.addEventListener?.('change',motion);return()=>{clearTimeout(timer);mq.removeEventListener?.('change',motion)}},[open,variant]);
- if(!open)return null;const image=safeUrl(store.splash_images?.[variant])||safeUrl(store.logo_url);return <dialog className="splash splash-calm" style={{'--welcome-duration':`${welcomeDuration}ms`}} ref={el} aria-label="Boas-vindas ao posto" onCancel={dismiss} onClick={dismiss}><div className="splash-body"><div className="emblem">{image?<img src={image} alt=""/>:<Mark/>}</div><h2>{store.name}</h2><p>{store.tagline||'Seu abastecimento vale mais.'}</p><button onClick={dismiss}>Pular abertura <Icon name="right" size={15}/></button></div></dialog>}
+export function Splash({store}){
+ const [open,setOpen]=useState(shouldShow),[variant]=useState(()=>{try{return (Number(localStorage.getItem('px-welcome-style'))||0)%3}catch{return 0}});
+ const el=useRef(null);
+ const dismiss=()=>{el.current?.close?.();setOpen(false)};
+ useEffect(()=>{
+  if(!open)return;
+  const dialog=el.current;
+  const timer=window.setTimeout(dismiss,welcomeDuration);
+  const mq=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=()=>{if(mq.matches)dismiss()};
+  mq.addEventListener?.('change',motion);
+  try{
+   if(!dialog||!dialog.showModal||mq.matches)dismiss();
+   else if(!dialog.open){
+    dialog.showModal();
+    try{sessionStorage.setItem(welcomeSeenKey,'1');localStorage.setItem('px-welcome-style',String((variant+1)%3))}catch{}
+   }
+  }catch{dismiss()}
+  return()=>{window.clearTimeout(timer);mq.removeEventListener?.('change',motion)};
+ },[open,variant]);
+ if(!open)return null;
+ const image=safeUrl(store.splash_images?.[variant])||safeUrl(store.logo_url);
+ const tagline=store.tagline||'Seu abastecimento vale mais.';
+ return <dialog className="splash" style={{'--welcome-duration':`${welcomeDuration}ms`}} ref={el} aria-label="Boas-vindas ao posto" onCancel={event=>{event.preventDefault();dismiss()}} onClick={event=>{if(event.target===event.currentTarget)dismiss()}} onAnimationEnd={event=>{if(event.target===event.currentTarget&&event.animationName==='splash-exit')dismiss()}}>
+  <div className="splash-body">
+   <div className="emblem"><span className="splash-orbit" aria-hidden="true"/>{image?<img src={image} alt="" decoding="async"/>:<Mark/>}</div>
+   <p className="splash-motto">Energia que move</p>
+   <h2>{store.name}</h2>
+   {tagline.trim().toLowerCase()!=='energia que move'&&<p>{tagline}</p>}
+   <button onClick={dismiss}>Pular abertura <Icon name="right" size={15}/></button>
+  </div>
+ </dialog>
+}
