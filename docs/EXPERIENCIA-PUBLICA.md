@@ -3,7 +3,7 @@
 ## Apresentação
 Abra o início sem fazer login. O carrossel e os guias são conteúdo institucional, não ofertas ou dados de transações. As imagens de ambientação são ilustrativas e a identidade geral da interface é própria do produto; as artes fornecidas para a abertura trazem a marca Petrobras. Não há conta social, telefone, endereço, horário, campanha ou saldo inventado.
 
-A abertura dura até três segundos na primeira visita à página inicial da sessão, inclusive na prévia. A cada nova sessão, uma das quatro artes fornecidas aparece acima de “Energia que move”, com dois quadrados pequenos girando ao redor. Só a arte da sessão é carregada, sem recorte e sem usar a logomarca ou as imagens antigas como reserva. A saída não espera pela imagem. O botão **Pular abertura** e a tecla Esc levam ao início sem espera. Em dispositivos com redução de movimento, a abertura não é exibida.
+Ao abrir ou recarregar a página inicial, inclusive na prévia, é carregada apenas a próxima das quatro artes fornecidas. A arte aparece por até três segundos acima de “Energia que move”, em destaque, sem recorte ou emblema fixo, com dois quadrados pequenos percorrendo seu contorno. Não há logomarca ou imagem antiga de reserva: se a arte falhar ou levar mais de 1,4 segundo para carregar, o Início segue disponível sem a abertura. O botão **Pular abertura** e a tecla Esc levam ao início sem espera. Em dispositivos com redução de movimento, a abertura não é exibida.
 
 No Início, **Explorar portais** leva aos atalhos de check-in, carteira, benefícios e informações do posto. No cabeçalho, a marca aparece em tamanho reduzido.
 
