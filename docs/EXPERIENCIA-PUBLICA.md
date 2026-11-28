@@ -3,7 +3,7 @@
 ## Apresentação
 Abra o início sem fazer login. O carrossel e os guias são conteúdo institucional, não ofertas ou dados de transações. As imagens de ambientação são ilustrativas e a identidade é própria do produto. Não há logomarca corporativa da Petrobras, conta social, telefone, endereço, horário, campanha ou saldo inventado.
 
-A abertura pode ser pulada e não reaparece na navegação interna. Cada nova sessão de apresentação alterna entre órbita, iluminação e movimento. Em dispositivos com redução de movimento ela não é exibida. O ZIP local citado no briefing não foi recebido. Para usar as três artes autorizadas, hospede-as em HTTPS e preencha `store_settings.splash_images` em ordem. Sem elas, as três animações usam o emblema próprio ou a logo configurada.
+A abertura dura três segundos na primeira visita à página inicial da sessão, inclusive na prévia, e pode ser pulada. O emblema fica parado, com uma transição suave de opacidade. Em dispositivos com redução de movimento a abertura não é exibida. Para usar até três artes que se alternam entre sessões, hospede-as em HTTPS e preencha `store_settings.splash_images` em ordem. Sem arte configurada para a sessão, a abertura usa a logo do posto ou o emblema próprio.
 
 ## Configuração inicial pelo responsável
 - O Supabase conectado já contém o estabelecimento com slug `posto-experience`. Mantenha esse identificador; altere `stores.name` para mudar o nome apresentado. `published` controla sua publicação.
