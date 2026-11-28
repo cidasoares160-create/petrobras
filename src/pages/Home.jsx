@@ -4,7 +4,7 @@ import {Icon,safeUrl} from '../components/Icons';
 import {useResource,walletQuery} from '../components/ClubTools';
 
 const slides=[
- {title:'O clube do seu posto.',copy:'Faça check-in na sua visita. Na hora de pagar, apresente seu cartão do clube e acompanhe os pontos na carteira.',image:'/images/posto-estrada.jpg',caption:'O posto',captionPath:'/posto',icon:'pin'},
+ {title:'Energia que move',accent:'o seu mundo.',copy:'Seja bem-vindo. Escolha abaixo como deseja se conectar com o nosso posto.',image:'/images/posto-estrada.jpg',caption:'O posto',captionPath:'/posto',icon:'pin'},
  {title:'Do caixa para a carteira.',copy:'Entenda como a equipe registra sua compra e onde consultar os pontos depois de pagar.',image:'/images/abastecimento.jpg',caption:'Abastecimento',captionPath:'/guia/compra',icon:'fuel',cta:'Ver guia de compras'},
  {title:'Antes de pegar a estrada.',copy:'Consulte os serviços e os canais de atendimento para planejar sua próxima parada.',image:'/images/pausa.jpg',caption:'Sua visita',captionPath:'/posto',icon:'compass',cta:'Conhecer o posto'}
 ];
@@ -19,17 +19,23 @@ function StationFeature({club}){
  const heroImage=n===0?safeUrl(club.store.hero_url)||s.image:s.image;
  return <section className="station-feature" aria-label="Destaques do posto" aria-roledescription="carrossel">
   <div className="station-photo"><img key={heroImage} src={heroImage} alt="" fetchPriority="high" onError={e=>{if(e.currentTarget.getAttribute('src')!==s.image)e.currentTarget.src=s.image}}/></div>
-  <div className="station-copy" aria-live="polite"><span className="station-sign"><i aria-hidden="true"/>Petrobras Energy Hub 57</span>
-   <h1>{s.title}</h1><p>{s.copy}</p><div className="station-actions">
-    <Link className="btn yellow" to={n===0?(club.session?'/clube':'/cadastro'):s.captionPath}>{s.cta||(club.session?'Abrir minha carteira':'Participar do clube')}<Icon name="arrow" size={17}/></Link>
-    {n===0&&<Link className="station-secondary" to={club.session?'/check-in':'/entrar'}>{club.session?'Fazer check-in':'Já tenho conta'}</Link>}
-   </div></div>
+  <div className="station-copy" aria-live="polite">
+   <div className="station-sign"><span aria-hidden="true">BR</span> Petrobras</div>
+   <h1>{s.title}{s.accent&&<>{' '}<span>{s.accent}</span></>}</h1><p>{s.copy}</p>
+   <div className="station-actions">
+    {n===0?<a className="btn station-cta" href="#portais">Explorar portais <Icon name="layers" size={17}/></a>:<Link className="btn station-cta" to={s.captionPath}>{s.cta}<Icon name="arrow" size={17}/></Link>}
+    {n===0&&<Link className="station-secondary" to={club.session?'/clube':'/cadastro'}>{club.session?'Abrir minha carteira':'Participar do clube'}</Link>}
+   </div>
+  </div>
   <div className="station-caption"><Link to={s.captionPath}><Icon name={s.icon} size={16}/>{s.caption}</Link><div className="station-switch"><button type="button" aria-label="Destaque anterior" onClick={()=>change(-1)}><Icon name="left" size={17}/></button><span>{n+1} / {slides.length}</span><button type="button" aria-label="Próximo destaque" onClick={()=>change(1)}><Icon name="right" size={17}/></button></div></div>
  </section>
 }
 function CustomerStops({club}){
  const u=club.session?.user.id,s=club.store.id;const wallet=useResource(u&&s&&club.member&&s+u,()=>walletQuery(s,u),30000);
- return <nav className="stop-links" aria-label="Acesso rápido ao posto">{shortcuts.map(([icon,title,desc,path])=><Link key={path} to={path}><span className="stop-icon"><Icon name={icon} size={24}/></span><span><strong>{title}</strong><small>{path==='/clube'&&wallet.data?`${wallet.data.points} pontos na carteira`:desc}</small></span><Icon className="stop-chevron" name="right" size={15}/></Link>)}</nav>
+ return <section id="portais" className="station-portals" tabIndex={-1} aria-labelledby="portais-titulo">
+  <header className="portal-heading"><span>Portais de conexão</span><h2 id="portais-titulo">Conecte-se com a nossa energia</h2></header>
+  <nav className="stop-links" aria-label="Acesso rápido ao posto">{shortcuts.map(([icon,title,desc,path])=><Link key={path} to={path}><span className="stop-icon"><Icon name={icon} size={23}/></span><span><strong>{title}</strong><small>{path==='/clube'&&wallet.data?`${wallet.data.points} pontos na carteira`:desc}</small></span><Icon className="stop-chevron" name="right" size={15}/></Link>)}</nav>
+ </section>
 }
 export default function Home({club}){return <div className="station-home">
  <StationFeature club={club}/><CustomerStops club={club}/>
