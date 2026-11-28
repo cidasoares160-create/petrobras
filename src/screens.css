@@ -2,11 +2,15 @@ footer{background:#e9eee7;border-top:1px solid var(--line)}.footer-inner{min-hei
 .splash{position:fixed;inset:0;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:radial-gradient(ellipse at center,#16583a 0%,#06291e 45%,#041c14 100%);color:white;text-align:center;overflow:hidden;padding:20px}
 .splash[open]{display:grid;place-items:center;animation:splash-exit var(--welcome-duration) ease both}
 .splash-body{max-width:100%;animation:splash-reveal .7s ease-out both}
-.splash .emblem{width:clamp(72px,20vw,84px);aspect-ratio:1;margin:0 auto 22px;display:grid;place-items:center;border-radius:50%;background:#0b422d;border:1px solid #a9ce9360;box-shadow:0 0 24px #b3c85a20;position:relative}
-.splash-orbit{position:absolute;inset:-8px;border-radius:50%;pointer-events:none;animation:splash-spin var(--welcome-duration) linear both}
+.splash .emblem{width:clamp(84px,32vmin,138px);aspect-ratio:1;margin:0 auto 22px;display:grid;place-items:center;border-radius:50%;background:#0b422d;border:1px solid #a9ce9360;box-shadow:0 0 24px #b3c85a20;position:relative}
+.splash-orbit{position:absolute;z-index:1;inset:-8px;border-radius:50%;pointer-events:none;animation:splash-spin var(--welcome-duration) linear both}
 .splash-orbit::before,.splash-orbit::after{content:'';position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:1px;background:var(--yellow)}
 .splash-orbit::before{right:0}.splash-orbit::after{left:0;opacity:.65}
-.splash .brand-mark,.splash .emblem img{grid-area:1/1;width:55%;height:55%;object-fit:contain}
+.splash .brand-mark,.splash .splash-art--backup{width:55%;height:55%;object-fit:contain}
+.splash-art{position:absolute;inset:0;margin:auto;opacity:0;transition:opacity .18s ease-out}
+.splash-art[data-ready=true]{opacity:1}
+.splash-art--round{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.splash-art--poster{height:94%;width:auto;max-width:70%;object-fit:contain;border-radius:8px}
 .splash h2{font-size:clamp(23px,5.8vw,30px)}.splash p{color:#c0d5c8;margin:7px 0}
 .splash .splash-motto{color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
 .splash button{display:inline-flex;align-items:center;gap:5px;margin-top:24px;min-height:44px;border:1px solid #ffffff44;border-radius:30px;padding:9px 18px;font-size:13px}
